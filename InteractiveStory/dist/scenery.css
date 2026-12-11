@@ -12,7 +12,7 @@
 
 .landscape * { box-sizing: border-box; }
 
-/* A square with rounded corners becomes a sun. */
+
 .landscape .sun {
   position: absolute;
   left: 69%;
@@ -67,7 +67,7 @@
   clip-path: polygon(0 19%, 12% 43%, 25% 20%, 39% 69%, 53% 54%, 67% 31%, 81% 2%, 91% 36%, 100% 18%, 100% 100%, 0 100%);
 }
 
-/* Tiny people use a circle for a head and one shape for the body. */
+/* Unnamed figures stay CSS-drawn; Sam and Alex use their supplied drawings. */
 .landscape .person {
   position: absolute;
   bottom: 19%;
@@ -93,6 +93,22 @@
   background: currentColor;
   clip-path: polygon(31% 0, 69% 0, 100% 43%, 83% 49%, 69% 23%, 66% 100%, 47% 100%, 47% 63%, 40% 100%, 21% 100%, 29% 25%, 16% 49%, 0 43%);
 }
+.landscape .person--alex,
+.landscape .person--sam {
+  z-index: 1;
+  width: 8%;
+  min-width: 40px;
+  height: 18%;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+.landscape .person--alex { background-image: url("images/alex.png"); }
+.landscape .person--sam { background-image: url("images/sam.png"); }
+.landscape .person--alex::before,
+.landscape .person--alex::after,
+.landscape .person--sam::before,
+.landscape .person--sam::after { display: none; }
 .landscape .person--alex { left: 66%; }
 .landscape .person--sam { left: 71%; }
 .landscape .person--stranger { left: 81%; color: #5b2930; }
@@ -175,8 +191,8 @@
 .landscape.scene--cover .ridge--far { bottom: 39%; }
 .landscape.scene--cover .ridge--middle { bottom: 23%; }
 .landscape.scene--cover .ridge--near { height: 34%; }
-.landscape.scene--cover .person--alex { left: 63%; bottom: 14%; }
-.landscape.scene--cover .person--sam { left: 68%; bottom: 14%; }
+.landscape.scene--cover .person--alex { left: 61%; bottom: 14%; }
+.landscape.scene--cover .person--sam { left: 70%; bottom: 14%; }
 
 /* Red light, green light: straight white geometry in a wild landscape. */
 .landscape .track {
@@ -226,8 +242,8 @@
   background: #f8d9ac;
 }
 .landscape.scene--red-light .sun { left: 77%; top: 6%; width: 16%; }
-.landscape.scene--red-light .person--alex { left: 62%; bottom: 19%; }
-.landscape.scene--red-light .person--sam { left: 68%; bottom: 23%; }
+.landscape.scene--red-light .person--alex { left: 60%; bottom: 19%; }
+.landscape.scene--red-light .person--sam { left: 70%; bottom: 23%; }
 .landscape.scene--red-light .person--stranger { left: 75%; bottom: 29%; height: 12%; }
 
 /* Hide and seek: boxes and doors are deliberately plain rectangles. */
@@ -289,8 +305,8 @@
   border: 5px solid #e1c8cc;
 }
 .landscape.scene--hide-together .sun { top: 10%; left: 60%; width: 15%; }
-.landscape.scene--hide-together .person--alex { left: 62%; bottom: 18%; }
-.landscape.scene--hide-together .person--sam { left: 66%; bottom: 18%; }
+.landscape.scene--hide-together .person--alex { left: 58%; bottom: 18%; }
+.landscape.scene--hide-together .person--sam { left: 68%; bottom: 18%; }
 .landscape.scene--hide-together .person--stranger { left: 81%; bottom: 18%; }
 .landscape.scene--hide-apart { background: #f49737; }
 .landscape.scene--hide-apart .sun { left: 82%; top: 17%; width: 15%; }
@@ -401,8 +417,8 @@
 .landscape.scene--together .ridge--far { background: #ec9c48; }
 .landscape.scene--together .ridge--middle { background: #bf643c; }
 .landscape.scene--together .ridge--near { background: #8d493b; }
-.landscape.scene--together .person--alex { left: 77%; bottom: 23%; }
-.landscape.scene--together .person--sam { left: 82%; bottom: 23%; }
+.landscape.scene--together .person--alex { left: 73%; bottom: 23%; }
+.landscape.scene--together .person--sam { left: 83%; bottom: 23%; }
 .landscape.scene--alone { background: #d97739; }
 .landscape.scene--alone .sun { left: 60%; top: 29%; width: 18%; background: #edb36d; }
 .landscape.scene--alone .ridge--far { background: #b85a36; }
@@ -410,7 +426,7 @@
 .landscape.scene--alone .ridge--near { background: #642b30; }
 .landscape.scene--alone .exit { left: 80%; width: 15%; height: 43%; }
 .landscape.scene--alone .light-path { left: 64%; width: 34%; background: #b27e55; }
-.landscape.scene--alone .person--alex { left: 85%; bottom: 24%; }
+.landscape.scene--alone .person--sam { left: 85%; bottom: 24%; }
 .landscape.scene--alone .fallen { left: 64%; bottom: 23%; }
 .landscape.scene--neither { background: #ab4c3a; }
 .landscape.scene--neither .sun { left: 73%; top: 35%; width: 18%; background: #ed874a; }
