@@ -1,0 +1,440 @@
+/* These backgrounds are drawings made with ordinary divs.
+   The sun is a circle, the hills are flat polygons, and the pines
+   are a few stacked triangles. There are no image files here. */
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #ffad2f;
+  isolation: isolate;
+}
+
+.landscape * { box-sizing: border-box; }
+
+/* A square with rounded corners becomes a sun. */
+.landscape .sun {
+  position: absolute;
+  left: 69%;
+  top: 10%;
+  width: 17%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe18a;
+}
+
+/* Different polygon points give each mountain layer a rough outline. */
+.landscape .ridge {
+  position: absolute;
+  left: -2%;
+  width: 104%;
+}
+.landscape .ridge--far {
+  bottom: 33%;
+  height: 43%;
+  background: #ef912b;
+  clip-path: polygon(0 82%, 10% 63%, 17% 69%, 29% 29%, 38% 48%, 48% 41%, 61% 4%, 71% 34%, 80% 23%, 91% 64%, 100% 49%, 100% 100%, 0 100%);
+}
+.landscape .ridge--middle {
+  bottom: 17%;
+  height: 43%;
+  background: #c55b2b;
+  clip-path: polygon(0 28%, 9% 42%, 20% 27%, 34% 59%, 45% 39%, 57% 51%, 68% 19%, 77% 32%, 89% 13%, 100% 31%, 100% 100%, 0 100%);
+}
+.landscape .ridge--near {
+  bottom: 0;
+  height: 43%;
+  background: #90352c;
+  clip-path: polygon(0 16%, 13% 33%, 25% 17%, 39% 48%, 54% 44%, 66% 16%, 80% 33%, 92% 7%, 100% 13%, 100% 100%, 0 100%);
+}
+
+/* Each pine is one simple cutout, including its rectangular trunk. */
+.landscape .pine {
+  position: absolute;
+  width: 7%;
+  height: 31%;
+  bottom: 18%;
+  background: #67252b;
+  clip-path: polygon(50% 0, 28% 28%, 39% 28%, 16% 52%, 32% 52%, 0 79%, 43% 79%, 43% 100%, 57% 100%, 57% 79%, 100% 79%, 68% 52%, 84% 52%, 61% 28%, 72% 28%);
+}
+.landscape .pine--front { background: #351622; }
+.landscape .foreground {
+  position: absolute;
+  bottom: -1%;
+  width: 100%;
+  height: 20%;
+  background: #351622;
+  clip-path: polygon(0 19%, 12% 43%, 25% 20%, 39% 69%, 53% 54%, 67% 31%, 81% 2%, 91% 36%, 100% 18%, 100% 100%, 0 100%);
+}
+
+/* Tiny people use a circle for a head and one shape for the body. */
+.landscape .person {
+  position: absolute;
+  bottom: 19%;
+  width: 2.3%;
+  min-width: 12px;
+  height: 15%;
+  color: #2e1822;
+}
+.landscape .person::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 29%;
+  width: 43%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+}
+.landscape .person::after {
+  content: "";
+  position: absolute;
+  inset: 22% 0 0;
+  background: currentColor;
+  clip-path: polygon(31% 0, 69% 0, 100% 43%, 83% 49%, 69% 23%, 66% 100%, 47% 100%, 47% 63%, 40% 100%, 21% 100%, 29% 25%, 16% 49%, 0 43%);
+}
+.landscape .person--alex { left: 66%; }
+.landscape .person--sam { left: 71%; }
+.landscape .person--stranger { left: 81%; color: #5b2930; }
+.landscape .marker {
+  position: absolute;
+  width: 35%;
+  height: 13%;
+  top: 48%;
+  right: -19%;
+  background: #d8c1b1;
+}
+.landscape .fallen {
+  position: absolute;
+  width: 11%;
+  height: 4%;
+  bottom: 22%;
+  color: #2e1822;
+}
+.landscape .fallen::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+}
+.landscape .fallen::after {
+  content: "";
+  position: absolute;
+  left: 17%;
+  right: 0;
+  top: 17%;
+  height: 65%;
+  background: currentColor;
+  clip-path: polygon(0 0, 45% 0, 65% 34%, 100% 31%, 100% 70%, 53% 69%, 29% 100%, 0 81%);
+}
+
+/* The cover: an island, water, and three very artificial boxes. */
+.landscape .sea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  height: 13%;
+  background: #d67b3e;
+}
+.landscape .water-line {
+  position: absolute;
+  height: 3px;
+  background: #f2b563;
+  opacity: .7;
+}
+.landscape .distant-box {
+  position: absolute;
+  width: 7%;
+  height: 11%;
+  background: #e0d0c9;
+  border-top: 6px solid #f4dfbe;
+}
+.landscape .distant-box::after {
+  content: "";
+  position: absolute;
+  left: 35%;
+  bottom: 0;
+  width: 30%;
+  height: 57%;
+  background: #603444;
+}
+.landscape .trail {
+  position: absolute;
+  bottom: 0;
+  left: 44%;
+  width: 40%;
+  height: 35%;
+  background: #a54b35;
+  clip-path: polygon(76% 0, 87% 0, 56% 47%, 48% 100%, 0 100%, 35% 43%);
+}
+.landscape.scene--cover .ridge--far { bottom: 39%; }
+.landscape.scene--cover .ridge--middle { bottom: 23%; }
+.landscape.scene--cover .ridge--near { height: 34%; }
+.landscape.scene--cover .person--alex { left: 63%; bottom: 14%; }
+.landscape.scene--cover .person--sam { left: 68%; bottom: 14%; }
+
+/* Red light, green light: straight white geometry in a wild landscape. */
+.landscape .track {
+  position: absolute;
+  left: 37%;
+  bottom: 0;
+  width: 58%;
+  height: 41%;
+  background: #bb775d;
+  clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+}
+.landscape .lane {
+  position: absolute;
+  width: 1.2%;
+  height: 100%;
+  bottom: 0;
+  background: #f6d9b4;
+  transform-origin: top;
+}
+.landscape .gate {
+  position: absolute;
+  left: 55%;
+  bottom: 38%;
+  width: 28%;
+  height: 36%;
+  border: 13px solid #e8daca;
+  border-bottom: 0;
+  background: #785660;
+}
+.landscape .gate::before {
+  content: "";
+  position: absolute;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d92f38;
+  border: 5px solid #573445;
+  left: 41%;
+  top: -27%;
+}
+.landscape .finish-line {
+  position: absolute;
+  left: 52%;
+  bottom: 37%;
+  width: 34%;
+  height: 2%;
+  background: #f8d9ac;
+}
+.landscape.scene--red-light .sun { left: 77%; top: 6%; width: 16%; }
+.landscape.scene--red-light .person--alex { left: 62%; bottom: 19%; }
+.landscape.scene--red-light .person--sam { left: 68%; bottom: 23%; }
+.landscape.scene--red-light .person--stranger { left: 75%; bottom: 29%; height: 12%; }
+
+/* Hide and seek: boxes and doors are deliberately plain rectangles. */
+.landscape .shelter {
+  position: absolute;
+  left: 51%;
+  bottom: 22%;
+  width: 40%;
+  height: 36%;
+  background: #d4c2d1;
+  border-top: 12px solid #f9dfc8;
+}
+.landscape .shelter::before {
+  content: "";
+  position: absolute;
+  left: -4%;
+  top: -13%;
+  width: 108%;
+  height: 8%;
+  background: #e8cbd7;
+}
+.landscape .shelter-door {
+  position: absolute;
+  width: 21%;
+  height: 70%;
+  bottom: 0;
+  background: #5a3046;
+  border: 5px solid #b094ad;
+  border-bottom: 0;
+}
+.landscape .shelter-door--open { background: #f4c484; }
+.landscape .shelter-door--closed { background: #9b7896; }
+.landscape .shelter-door--closed::after {
+  content: "";
+  position: absolute;
+  right: 9%;
+  top: 52%;
+  width: 12%;
+  height: 5%;
+  background: #f9dba8;
+}
+.landscape .scanner {
+  position: absolute;
+  left: 93%;
+  bottom: 22%;
+  width: 1%;
+  height: 39%;
+  background: #61434f;
+}
+.landscape .scanner::before {
+  content: "";
+  position: absolute;
+  left: -160%;
+  top: 0;
+  width: 420%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d73a3c;
+  border: 5px solid #e1c8cc;
+}
+.landscape.scene--hide-together .sun { top: 10%; left: 60%; width: 15%; }
+.landscape.scene--hide-together .person--alex { left: 62%; bottom: 18%; }
+.landscape.scene--hide-together .person--sam { left: 66%; bottom: 18%; }
+.landscape.scene--hide-together .person--stranger { left: 81%; bottom: 18%; }
+.landscape.scene--hide-apart { background: #f49737; }
+.landscape.scene--hide-apart .sun { left: 82%; top: 17%; width: 15%; }
+.landscape.scene--hide-apart .ridge--middle { background: #b74732; }
+.landscape.scene--hide-apart .shelter { width: 13%; height: 30%; border-top-width: 8px; }
+.landscape.scene--hide-apart .shelter-door { width: 63%; left: 19%; border-width: 4px; border-bottom: 0; }
+.landscape.scene--hide-apart .person--alex { left: 56%; bottom: 18%; }
+.landscape.scene--hide-apart .person--sam { left: 77%; bottom: 23%; }
+.landscape.scene--hide-apart .person--stranger { left: 69%; bottom: 15%; height: 12%; }
+
+/* The last arena has one chair. The seat, back and legs are rectangles. */
+.landscape .platform {
+  position: absolute;
+  left: 47%;
+  bottom: 18%;
+  width: 46%;
+  height: 25%;
+  background: #b79ba9;
+  border: 9px solid #ead3cf;
+  border-radius: 50%;
+}
+.landscape .chair {
+  position: absolute;
+  left: 69%;
+  bottom: 30%;
+  width: 7%;
+  height: 23%;
+}
+.landscape .chair-back {
+  position: absolute;
+  width: 73%;
+  height: 49%;
+  top: 0;
+  left: 13%;
+  background: #f9d7a0;
+  border: 5px solid #61424e;
+}
+.landscape .chair-seat {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 12%;
+  top: 47%;
+  background: #f9d7a0;
+  border-bottom: 4px solid #61424e;
+}
+.landscape .chair-leg {
+  position: absolute;
+  width: 12%;
+  height: 44%;
+  bottom: 0;
+  background: #61424e;
+}
+.landscape .empty-frame {
+  position: absolute;
+  left: 52%;
+  bottom: 29%;
+  width: 37%;
+  height: 41%;
+  border: 10px solid #e4c7d2;
+  border-bottom: 0;
+}
+.landscape.scene--last-shared { background: #ed8f38; }
+.landscape.scene--last-shared .sun { left: 67%; top: 13%; width: 21%; background: #ffd28a; }
+.landscape.scene--last-shared .person--alex { left: 58%; bottom: 28%; }
+.landscape.scene--last-shared .person--sam { left: 82%; bottom: 28%; }
+.landscape.scene--last-stolen { background: #df733a; }
+.landscape.scene--last-stolen .sun { left: 78%; top: 26%; width: 16%; background: #f8ba6c; }
+.landscape.scene--last-stolen .ridge--far { background: #d27739; }
+.landscape.scene--last-stolen .ridge--middle { background: #a94232; }
+.landscape.scene--last-stolen .platform { left: 44%; bottom: 18%; width: 51%; height: 23%; border-radius: 0; clip-path: polygon(17% 0, 82% 0, 100% 100%, 0 100%); }
+.landscape.scene--last-stolen .chair { left: 67%; bottom: 27%; }
+.landscape.scene--last-stolen .person--alex { left: 57%; bottom: 23%; }
+.landscape.scene--last-stolen .person--sam { left: 84%; bottom: 25%; }
+
+/* The three endings change the light and the arrangement of the people. */
+.landscape .exit {
+  position: absolute;
+  left: 72%;
+  bottom: 22%;
+  width: 20%;
+  height: 47%;
+  background: #ffe3a2;
+  border: 11px solid #dcc6cf;
+  border-bottom: 0;
+}
+.landscape .exit::after {
+  content: "";
+  position: absolute;
+  right: -24%;
+  top: -5%;
+  width: 22%;
+  height: 105%;
+  background: #b495af;
+  clip-path: polygon(0 0, 100% 11%, 100% 94%, 0 100%);
+}
+.landscape .light-path {
+  position: absolute;
+  left: 52%;
+  bottom: 0;
+  width: 43%;
+  height: 25%;
+  background: #e6b169;
+  clip-path: polygon(47% 0, 93% 0, 100% 100%, 0 100%);
+}
+.landscape.scene--together { background: #ffc65c; }
+.landscape.scene--together .sun { left: 55%; top: 8%; width: 24%; background: #ffe89d; }
+.landscape.scene--together .ridge--far { background: #ec9c48; }
+.landscape.scene--together .ridge--middle { background: #bf643c; }
+.landscape.scene--together .ridge--near { background: #8d493b; }
+.landscape.scene--together .person--alex { left: 77%; bottom: 23%; }
+.landscape.scene--together .person--sam { left: 82%; bottom: 23%; }
+.landscape.scene--alone { background: #d97739; }
+.landscape.scene--alone .sun { left: 60%; top: 29%; width: 18%; background: #edb36d; }
+.landscape.scene--alone .ridge--far { background: #b85a36; }
+.landscape.scene--alone .ridge--middle { background: #923b35; }
+.landscape.scene--alone .ridge--near { background: #642b30; }
+.landscape.scene--alone .exit { left: 80%; width: 15%; height: 43%; }
+.landscape.scene--alone .light-path { left: 64%; width: 34%; background: #b27e55; }
+.landscape.scene--alone .person--alex { left: 85%; bottom: 24%; }
+.landscape.scene--alone .fallen { left: 64%; bottom: 23%; }
+.landscape.scene--neither { background: #ab4c3a; }
+.landscape.scene--neither .sun { left: 73%; top: 35%; width: 18%; background: #ed874a; }
+.landscape.scene--neither .ridge--far { background: #9c443b; }
+.landscape.scene--neither .ridge--middle { background: #78333a; }
+.landscape.scene--neither .ridge--near { background: #532537; }
+.landscape.scene--neither .platform { background: #8d707f; border-color: #baa0ad; }
+.landscape.scene--neither .chair-back,
+.landscape.scene--neither .chair-seat { background: #bd9e8d; }
+.landscape.scene--neither .pine { background: #422138; }
+.landscape.scene--neither .pine--front,
+.landscape.scene--neither .foreground { background: #281724; }
+.landscape.scene--neither .fallen { color: #261925; }
+
+@media (max-width: 600px) {
+  .landscape .gate { border-width: 8px; border-bottom: 0; }
+  .landscape .gate::before { border-width: 3px; }
+  .landscape .platform { border-width: 5px; }
+  .landscape .chair-back { border-width: 3px; }
+  .landscape .chair-seat { border-bottom-width: 3px; }
+  .landscape .empty-frame { border-width: 6px; border-bottom: 0; }
+  .landscape .shelter { border-top-width: 7px; }
+  .landscape .shelter-door { border-width: 3px; border-bottom: 0; }
+  .landscape .scanner::before { border-width: 3px; }
+  .landscape .exit { border-width: 6px; border-bottom: 0; }
+  .landscape .distant-box { border-top-width: 3px; }
+}

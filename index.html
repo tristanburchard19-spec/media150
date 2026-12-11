@@ -1,100 +1,494 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tristan Burchard Media 150 Lab # 1L04 [9824] </title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Media 150 portfolio by Tristan Burchard">
+  <title>Tristan Burchard | Media 150</title>
+  <style>
+    :root {
+      --ink: #181a18;
+      --paper: #f1efe8;
+      --white: #fbfaf6;
+      --sage: #9daa90;
+      --sage-dark: #5e6856;
+      --line: rgba(24, 26, 24, 0.16);
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar a {
+      text-decoration: none;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .course {
+      color: var(--sage-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      min-height: 510px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .statement {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 70px 65px 70px 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--sage-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0 0 24px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(52px, 7vw, 88px);
+      font-weight: 400;
+      letter-spacing: -0.055em;
+      line-height: 0.92;
+    }
+
+    .statement p {
+      max-width: 610px;
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .hero-image {
+      position: relative;
+      min-height: 510px;
+      overflow: hidden;
+      background: var(--sage);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 24%;
+      filter: saturate(0.82) contrast(1.03);
+      display: block;
+    }
+
+    .section {
+      padding: 74px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+    }
+
+    .section-number {
+      color: var(--sage-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .oral-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 28px 32px;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .oral-card strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 400;
+    }
+
+    .story-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      width: 100%;
+      margin-top: 14px;
+      padding: 28px 32px;
+      border: 1px solid var(--line);
+      background: #dfe1dc;
+    }
+
+    .story-card strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 400;
+    }
+
+    .story-card .button {
+      justify-self: center;
+      border-color: rgba(24, 26, 24, 0.35);
+    }
+
+    .story-card .button:hover,
+    .story-card .button:focus-visible {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .button {
+      flex: 0 0 auto;
+      padding: 12px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      transition: 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .assignment-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .assignment {
+      min-height: 210px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: rgba(251, 250, 246, 0.48);
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .assignment:hover {
+      transform: translateY(-3px);
+      background: var(--white);
+    }
+
+    .assignment h3 {
+      min-height: 58px;
+      margin: 0 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.12;
+    }
+
+    .assignment-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .assignment-links a,
+    .text-list a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .assignment-links a {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .assignment-links a:hover,
+    .assignment-links a:focus-visible {
+      border-color: var(--sage-dark);
+      background: var(--sage);
+    }
+
+    .text-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 36px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: readings;
+    }
+
+    .text-list li {
+      counter-increment: readings;
+      min-height: 110px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .text-list li::before {
+      content: "0" counter(readings);
+      display: block;
+      margin-bottom: 8px;
+      color: var(--sage-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .text-list a {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 18px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      padding: 28px 0 40px;
+      color: var(--sage-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 980px) {
+      .assignment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .shell {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .topbar {
+        height: 66px;
+      }
+
+      .course {
+        max-width: 150px;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .statement {
+        padding: 58px 0 48px;
+      }
+
+      h1 {
+        font-size: clamp(48px, 16vw, 72px);
+      }
+
+      .hero-image {
+        min-height: 430px;
+      }
+
+      .section {
+        padding: 54px 0;
+      }
+
+      .assignment-grid,
+      .text-list {
+        grid-template-columns: 1fr;
+      }
+
+      .assignment {
+        min-height: 180px;
+      }
+
+      .assignment h3 {
+        min-height: auto;
+      }
+
+      .oral-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .story-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 18px;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
 </head>
-
-
 <body>
-<header>
-    Lab # 1L04 [9824] 
-    <br>
-    Tristan Burchard
-</header>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">Tristan Burchard</a>
+      <span class="course">Media 150 · Lab 1L04</span>
+    </header>
 
-    <img src="headshot.png" width="300"> <!--put your selfie here-->
+    <main>
+      <section class="hero" aria-labelledby="intro-title">
+        <div class="statement">
+          <p class="eyebrow">Creative statement</p>
+          <h1 id="intro-title">Seeing struggle honestly.</h1>
+          <p>I am passionate about photography and creating images with underlying themes of struggle and perseverance. Inspired by my mother's battle with illness, I explore the parts of photography that reveal these experiences in their rawest form.</p>
+        </div>
+        <div class="hero-image">
+          <img src="Deep depth (1).jpg" alt="Photography work demonstrating deep depth of field">
+        </div>
+      </section>
 
-<span >
-    <p> <strong>Creative Statement</strong>
-    <br> My name is Tristan Burchard, I am passionate in the field of
-         photography. I'm always looking to create a visual with underlying
-         themes of struggle and perseverence. I'm heavily inspired by my Mothers
-         battle with illness and I'd like to explore the sides of photography
-         that show these kinds of struggles in their rawest form. </p>
-    </span>
+      <section class="section" aria-labelledby="presentation-title">
+        <div class="section-heading">
+          <h2 id="presentation-title">Presentation</h2>
+          <span class="section-number">01</span>
+        </div>
+        <div class="oral-card">
+          <strong>Oral Presentation</strong>
+          <a class="button" href="https://docs.google.com/presentation/d/1OWM1JkSnf_5ff3CRmfTg2YFE7g7xsrCkTInDN8uWSeA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">View presentation ↗</a>
+        </div>
+      </section>
 
+      <section class="section" aria-labelledby="homework-title">
+        <div class="section-heading">
+          <h2 id="homework-title">Homework</h2>
+          <span class="section-number">02</span>
+        </div>
+        <div class="assignment-grid">
+          <article class="assignment">
+            <h3>Cropping and Resizing</h3>
+            <div class="assignment-links">
+              <a href="5x7Image.png">Image A</a>
+              <a href="1920x1080 (1).JPG">Image B</a>
+            </div>
+          </article>
 
-<br>
-<div>
-    <strong>Oral Presentation</strong> (Link to oralpresentation.html)
-    
-</div>
-  <br>
+          <article class="assignment">
+            <h3>Depth of Field &amp; Camera Raw</h3>
+            <div class="assignment-links">
+              <a href="Deep depth (1).jpg">Deep depth</a>
+              <a href="Shallow depth (1).jpg">Shallow depth</a>
+            </div>
+          </article>
 
-  <div >
-       <strong> Homework List </strong>
-        <ul>
-    
-             
-            <li>Homework 2 - Cropping and Resizing Images </li>  <!--link to homework2.html-->
-             
-             <ol>
-              <li>Image A</li>  
-              <li>Image B</li>  
-            </ol> 
-          
-            <li>Homework 3 - Depth of Field and Camera Raw</li>
-            <ol>
-              <li>Depth of Field exercise</li> <!--link to dof.html-->
-              <li>Filed Blur exercise</li> <!--field_blur.html-->
-              <li>Camera Raw Fix </li> <!--camera_raw.html-->
-            
-            </ol> 
-            <li>Homework 4 - Social Campaign Photomontage   </li>
-            <ol>
-              <li>Potomontage - title</li>
-        
-            </ol>
-            <li>Homework 5: Emotive Eye & Illustrated Environment </li>
-             <ol>
-             <li> <a href="homework6.html"> Emotive Eye</a></li>
-              <li>Illustrated Environment</li>
-              
-            </ol>
-            
-              <li>Homework 6 - Color and Pattern </li>
-               <li>Homework 7 - Animated GIFs </li>
-               <ol> 
-               <li> Blink </li>
-                <li>Cut Up Cinema </li>
-                </ol>
-                <li>Homework 8 - Interactive Story  </li>
-                 <li>Homework 9 - Data Visualization </li>
-        </ul>
-  
-  </div>
-  <div>
+          <article class="assignment">
+            <h3>Social Campaign Photomontage</h3>
+            <div class="assignment-links">
+              <a href="Photomontage.png">Photomontage</a>
+            </div>
+          </article>
 
-      <strong>Reading List</strong>
-        <ol>
-            <li>
-              <a href="reading1.html"> Reading 1: On Photography, Ch. 1 “In Plato’s Cave”</a>
-            </li> <!-- Link this to your reading1.html -->
+          <article class="assignment">
+            <h3>Emotive Eye</h3>
+            <div class="assignment-links">
+              <a href="eyeball-(2).jpg">Emotive eye</a>
+            </div>
+          </article>
 
-            <li>
-              <a href="reading2.html"> Reading 2: "With ‘AI slop’ distorting our reality, the world is sleepwalking into disaster"</a>
-            
-            </a>
-          </li>
-            <li>Reading 3: “Graphic Novel: Motherhood in crisis” </li>
-            <li>Reading 4: "Nuclear War: The Rising Risk, and How We Stop It" </li>
+          <article class="assignment">
+            <h3>Illustrated Environment</h3>
+            <div class="assignment-links">
+              <a href="IllustratedEnvironment.jpg">Environment</a>
+            </div>
+          </article>
+
+          <article class="assignment">
+            <h3>Animated GIFs</h3>
+            <div class="assignment-links">
+              <a href="BLINKINGEYE.gif">Blink</a>
+              <a href="jeffyeating.gif">Cut up Cinema</a>
+            </div>
+          </article>
+
+        </div>
+        <div class="story-card">
+          <strong>Interactive Story</strong>
+          <a class="button" href="InteractiveStory/dist/index.html">View story</a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="reading-title">
+        <div class="section-heading">
+          <h2 id="reading-title">Readings</h2>
+          <span class="section-number">03</span>
+        </div>
+        <ol class="text-list">
+          <li><a href="reading1.html">On Photography, Ch. 1: “In Plato’s Cave”</a></li>
+          <li><a href="reading2.html">“With ‘AI slop’ distorting our reality, the world is sleepwalking into disaster”</a></li>
+          <li><a href="reading3.html">Graphic Novel: “Motherhood in crisis”</a></li>
+          <li><a href="reading4.html">“Nuclear War: The Rising Risk, and How We Stop It”</a></li>
         </ol>
-  
-</div>
+      </section>
+    </main>
 
-
+    <footer>
+      <span>Media 150 Portfolio</span>
+      <span>Hunter College</span>
+    </footer>
+  </div>
 </body>
 </html>
